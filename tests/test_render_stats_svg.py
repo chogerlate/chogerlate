@@ -12,5 +12,5 @@ def test_make_info_card(tmp_path):
 
     assert "<svg" in content
     assert "chogerlate@" in content
-    assert "Machine Learning" in content or "Now" in content
+    assert "Software Engineer @ Agoda" in content and "Role" in content
     assert "</svg>" in content

@@ -1,5 +1,5 @@
 import os
-import pytest
+import xml.etree.ElementTree as ET
 
 MOCK_DATA = {
     "username": "chogerlate",
@@ -26,12 +26,15 @@ def test_render_heatmap_svg_creates_valid_svg(tmp_path):
     with open(svg_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    assert "<svg" in content
-    assert 'width="860"' in content
-    assert "chogerlate@github: ~/contributions --graph" in content
+    root = ET.fromstring(content)
+    assert root.tag.endswith("svg")
+    assert root.attrib.get("width") == "860"
+    assert "<polygon" in content
+    assert "chogerlate@github: ~/contributions --isometric" in content
     assert "Less" in content
     assert "More" in content
     assert "1,630" in content
     assert "current streak" in content
     assert "longest" in content
+    assert "active" in content
     assert "</svg>" in content

@@ -1,11 +1,10 @@
 """
-Build a neofetch-style info card SVG (Andrew6rant style) to sit to the RIGHT of
-the ASCII portrait: colored key/value rows for work experience, tech stack, and
-highlights -- NOT GitHub stats (the contribution graph covers those).
+Build a neofetch-style info card SVG to sit to the RIGHT of the ASCII portrait:
+colored key/value rows for personal info, role, stack, and verified highlights.
 
 Static content, hand-authored below. Lines fade/slide in on a short stagger so
 it feels like the panel is printing alongside the portrait. STATIC=1 emits the
-frozen state for Quick Look previews.
+frozen state for previews.
 """
 import html
 import os
@@ -15,19 +14,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "info-card.svg")
 STATIC = bool(os.environ.get("STATIC"))
 
-W, H = 480, 376
+W, H = 490, 392
 PAD = 20
 TITLEBAR_H = 30
 KEY_X = PAD
-VAL_X = PAD + 92
-LINE_H = 20.5
+VAL_X = PAD + 86
+LINE_H = 23.0
 
 BG = "#0d1117"
 BG2 = "#111722"
 FRAME = "#30363d"
 MUTED = "#7d8590"
 INK = "#c9d1d9"
-KEY = "#ffa657"      # orange keys (matches Andrew)
+KEY = "#ffa657"      # orange keys
 SECTION = "#58a6ff"  # blue section headers
 GREEN = "#3fb950"
 ACCENT = "#22d3ee"
@@ -40,20 +39,20 @@ ACCENT = "#22d3ee"
 # ("gap",)                     -> vertical space
 ROWS = [
     ("host",),
-    ("kv", "Now", "Machine Learning Engineer & Student @ KMUTT"),
-    ("kv", "Prev", "AI & Robotics Developer"),
-    ("kv", "Also", "Technical Writer @ Medium"),
+    ("kv", "Name", "Siwarat Laoprom · Bangkok, TH"),
+    ("kv", "Role", "Software Engineer @ Agoda"),
+    ("kv", "Bio", "The Quiet Builder — AI products end to end"),
     ("kv", "Edu", "B.Eng. Computer Engineering, KMUTT"),
     ("gap",),
     ("sec", "Stack"),
-    ("kv", "AI / ML", "PyTorch, TorchVision, OpenCV, HuggingFace"),
-    ("kv", "Focus", "Deep Learning, Computer Vision, Generative AI"),
-    ("kv", "Languages", "Python, C++, TypeScript, HTML/CSS"),
-    ("kv", "Tools", "Docker, FastAPI, Git, Linux"),
+    ("kv", "AI / ML", "PyTorch, LangChain, HuggingFace, OpenCV"),
+    ("kv", "Web", "TypeScript, React/Next.js, FastAPI, Node.js"),
+    ("kv", "Cloud", "AWS, Docker, Kubernetes, GitHub Actions"),
     ("gap",),
     ("sec", "Highlights"),
-    ("bul", "Portfolio: https://siwarat.xyz"),
-    ("bul", "Medium articles: medium.com/@siwaratlaoprom"),
+    ("bul", "Published: IEEE ICCI 2025 & 28th ICSEC 2024"),
+    ("bul", "2x Hackathon Winner: Mitr Phol '25, 42 Bangkok x AWS"),
+    ("bul", "Portfolio: siwarat-laoprom-portfolio.vercel.app"),
 ]
 
 
@@ -93,11 +92,11 @@ def generate_info_card(out_path=OUT):
     parts.append(f'<text x="{W/2}" y="{TITLEBAR_H/2 + 4}" fill="{MUTED}" font-size="12" '
                  f'text-anchor="middle">chogerlate@github: ~$ neofetch</text>')
 
-    y = TITLEBAR_H + 30
+    y = TITLEBAR_H + 34
     for i, row in enumerate(ROWS):
         kind = row[0]
         if kind == "gap":
-            y += LINE_H * 0.5
+            y += LINE_H * 0.45
             continue
         if kind == "host":
             inner = (f'<text x="{KEY_X}" y="{y:.1f}" font-size="14" font-weight="700">'
@@ -113,12 +112,12 @@ def generate_info_card(out_path=OUT):
                      f'stroke="{FRAME}" stroke-opacity="0.8"/>')
         elif kind == "kv":
             key, val = esc(row[1]), esc(row[2])
-            inner = (f'<text x="{KEY_X}" y="{y:.1f}" fill="{KEY}" font-size="12.5" font-weight="700">{key}</text>'
-                     f'<text x="{VAL_X}" y="{y:.1f}" fill="{INK}" font-size="12.5">{val}</text>')
+            inner = (f'<text x="{KEY_X}" y="{y:.1f}" fill="{KEY}" font-size="12" font-weight="700">{key}</text>'
+                     f'<text x="{VAL_X}" y="{y:.1f}" fill="{INK}" font-size="12">{val}</text>')
         elif kind == "bul":
             txt = esc(row[1])
             inner = (f'<circle cx="{KEY_X+3}" cy="{y-4:.1f}" r="2.5" fill="{GREEN}"/>'
-                     f'<text x="{KEY_X+14}" y="{y:.1f}" fill="{INK}" font-size="12.5">{txt}</text>')
+                     f'<text x="{KEY_X+14}" y="{y:.1f}" fill="{INK}" font-size="12">{txt}</text>')
         else:
             continue
         parts.append(rise(inner, i))
