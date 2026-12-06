@@ -30,11 +30,11 @@ def test_render_heatmap_svg_creates_valid_svg(tmp_path):
     assert root.tag.endswith("svg")
     assert root.attrib.get("width") == "860"
     assert "<polygon" in content
-    assert "chogerlate@github: ~/contributions --isometric" in content
+    assert "Contribution Activity" in content
     assert "Less" in content
     assert "More" in content
     assert "1,630" in content
-    assert "current streak" in content
-    assert "longest" in content
-    assert "active" in content
+    assert "Longest streak" in content
+    assert "Best day" in content
+    assert "Active" in content
     assert "</svg>" in content

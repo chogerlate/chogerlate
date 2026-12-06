@@ -20,5 +20,5 @@ def test_make_ascii_svg_generates_valid_svg(tmp_path):
     assert "<svg" in content
     assert "<clipPath" in content
     assert "<animate" in content
-    assert "chogerlate@github" in content
+    assert 'width="840.0"' in content
     assert "</svg>" in content
